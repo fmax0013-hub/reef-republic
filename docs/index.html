@@ -1,0 +1,1682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reef Republic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Reef Republic sells aquacultured coral frags, grown in our own tanks and shipped overnight with a live arrival guarantee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a reef tank seen at night. Full-width bands on deep tank blue; the hero is a lit tank window you can switch between actinic and white light; the shop is a frag rack of plug-mounted corals. Single dark world by design. */
+:root {
+  --abyss: #061026;      /* page ground */
+  --trench: #0b1a36;     /* raised bands and panels */
+  --ridge: #1a2d52;      /* hairlines */
+  --ridge-hi: #2a4372;   /* control borders */
+  --foam: #eaf2ff;       /* text */
+  --mist: #93a6c8;       /* secondary text */
+  --coral: #ff7a4d;      /* primary action */
+  --coral-hi: #ff9670;
+  --coral-ink: #1d0a03;
+  --actinic: #8f9dff;    /* labels, focus */
+  --gfp: #6dfbb0;        /* in stock */
+  --gfp-ink: #032414;
+  --amber: #ffc857;      /* low stock, notices */
+  --header-bg: rgba(6, 16, 38, 0.86);
+  --tag-bg: rgba(5, 11, 31, 0.72);
+  --scrim: rgba(2, 6, 16, 0.62);
+  --glare: rgba(255, 255, 255, 0.06);
+  --tank-shadow: rgba(50, 70, 230, 0.45);
+  --spill: rgba(74, 85, 232, 0.34);
+  --light-on: #4a55e8;
+  --light-on-ink: #ffffff;
+  --zone-top: rgba(143, 157, 255, 0.22);
+  --zone-mid: rgba(143, 157, 255, 0.11);
+  --zone-bot: rgba(143, 157, 255, 0.03);
+
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+:root[data-light="daylight"] {
+  --spill: rgba(200, 230, 255, 0.16);
+  --light-on: #eef3f6;
+  --light-on-ink: #0b1a36;
+  --tank-shadow: rgba(150, 195, 230, 0.28);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--abyss);
+  color: var(--foam);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body.no-scroll { overflow: hidden; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 25;
+  background: var(--abyss);
+}
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--actinic); outline-offset: 2px; }
+.mono { font-family: var(--mono); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+
+.wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 720px) {
+  .wrap {
+    padding-left: max(32px, env(safe-area-inset-left, 0px));
+    padding-right: max(32px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ridge);
+}
+.header-inner { display: flex; align-items: center; gap: 24px; padding-block: 12px; }
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--foam);
+  font-family: var(--display); font-weight: 700; font-size: 1.25rem;
+  font-stretch: 88%; letter-spacing: -0.01em; line-height: 1;
+}
+.crest { width: 34px; height: 34px; flex: none; color: var(--foam); }
+.crest .branch { stroke: var(--coral); }
+.nav { display: flex; gap: 2px; margin-left: auto; }
+.nav a { color: var(--mist); text-decoration: none; font-size: 0.9375rem; padding: 8px 12px; border-radius: 8px; }
+.nav a:hover { color: var(--foam); background: var(--trench); }
+.cart-btn {
+  margin-left: 8px;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--foam);
+  border: 1px solid var(--ridge-hi); border-radius: 10px;
+  padding: 8px 12px 8px 14px;
+  font: 600 0.9375rem var(--body); cursor: pointer;
+}
+.cart-btn:hover { border-color: var(--mist); }
+.cart-count {
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+  background: var(--coral); color: var(--coral-ink);
+  font: 600 0.75rem/22px var(--mono); text-align: center;
+}
+.cart-count.bump { animation: bump 0.4s ease; }
+@keyframes bump { 40% { transform: scale(1.35); } }
+@media (max-width: 760px) {
+  .nav { display: none; }
+  .cart-btn { margin-left: auto; }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 600 1rem var(--body); padding: 12px 20px; border-radius: 10px;
+  text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.btn-primary { background: var(--coral); color: var(--coral-ink); }
+.btn-primary:hover { background: var(--coral-hi); }
+.btn-ghost { background: transparent; color: var(--foam); border-color: var(--ridge-hi); }
+.btn-ghost:hover { border-color: var(--mist); }
+.btn-block { width: 100%; }
+
+/* Hero */
+.hero {
+  background: radial-gradient(ellipse 70% 60% at 78% 8%, var(--spill), transparent 70%), var(--abyss);
+  padding-block: clamp(40px, 6vw, 88px) clamp(56px, 7vw, 104px);
+  overflow: hidden;
+  transition: background 0.6s;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+@media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+.eyebrow {
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--actinic); margin-bottom: 14px;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+  line-height: 1;
+  font-weight: 750;
+  font-stretch: 80%;
+  letter-spacing: -0.025em;
+}
+.hero h1 em { font-style: normal; color: var(--coral); }
+.lede { margin-top: 22px; font-size: 1.1875rem; color: var(--mist); max-width: 34em; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hero-facts {
+  list-style: none; padding: 0; margin: 34px 0 0;
+  display: flex; flex-wrap: wrap; gap: 10px 28px;
+  font-size: 0.9375rem; color: var(--mist);
+}
+.hero-facts strong { color: var(--foam); font-weight: 600; }
+
+.tank { margin: 0; min-width: 0; }
+.tank-window {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--ridge-hi);
+  background: var(--abyss);
+  box-shadow: 0 30px 90px -30px var(--tank-shadow);
+  transition: box-shadow 0.6s;
+}
+.tank-window::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(118deg, var(--glare) 0%, transparent 34%);
+}
+#tank-canvas { display: block; width: 100%; max-width: 100%; aspect-ratio: 640 / 440; }
+.tank-label {
+  position: absolute; top: 12px; left: 12px; z-index: 1;
+  font: 500 0.6875rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 5px 9px; border-radius: 6px; background: var(--tag-bg); color: var(--foam);
+}
+.tank-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 16px; }
+.light-toggle {
+  display: inline-flex; padding: 4px; gap: 2px;
+  border: 1px solid var(--ridge); border-radius: 12px; background: var(--trench);
+}
+.light-toggle button {
+  background: transparent; border: 0; color: var(--mist);
+  font: 600 0.875rem var(--body); line-height: 1.2;
+  padding: 8px 14px; border-radius: 9px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  transition: background 0.25s, color 0.25s;
+}
+.light-toggle button span { font: 400 0.6875rem var(--mono); letter-spacing: 0.06em; opacity: 0.8; }
+.light-toggle button[aria-checked="true"] { background: var(--light-on); color: var(--light-on-ink); }
+.tank-controls p { flex: 1 1 220px; min-width: 0; font-size: 0.875rem; color: var(--mist); }
+
+/* Bands */
+.band { padding-block: clamp(64px, 8vw, 112px); scroll-margin-top: 64px; }
+.band-alt { background: var(--trench); border-block: 1px solid var(--ridge); }
+.section-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 16px 48px; margin-bottom: 32px;
+}
+.section-head > * { min-width: 0; }
+.section-head h2 {
+  font-size: clamp(2rem, 3.6vw, 2.875rem); line-height: 1.04;
+  font-weight: 700; font-stretch: 84%; letter-spacing: -0.02em; max-width: 18ch;
+}
+.section-note { color: var(--mist); max-width: 30rem; font-size: 1rem; }
+
+/* Shop filters */
+.filters {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 16px; padding-block: 16px;
+  border-top: 1px solid var(--ridge); border-bottom: 1px solid var(--ridge);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--foam);
+  border: 1px solid var(--ridge-hi); border-radius: 999px;
+  padding: 7px 14px; font: 500 0.9375rem var(--body); cursor: pointer;
+}
+.chip:hover { border-color: var(--mist); }
+.chip .n { font: 500 0.75rem var(--mono); color: var(--mist); }
+.chip[aria-pressed="true"] { background: var(--foam); color: var(--abyss); border-color: var(--foam); }
+.chip[aria-pressed="true"] .n { color: var(--abyss); opacity: 0.6; }
+.selects { display: flex; flex-wrap: wrap; gap: 12px; }
+.selects label { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--mist); }
+select, input[type="email"] {
+  background: var(--trench); color: var(--foam);
+  border: 1px solid var(--ridge-hi); border-radius: 8px;
+  font: 500 0.9375rem var(--body);
+}
+select { padding: 7px 10px; }
+.filter-meta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px;
+  margin: 14px 0 24px; font-size: 0.875rem; color: var(--mist);
+}
+
+/* Product grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 262px), 1fr)); gap: 20px; }
+.card {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--trench); border: 1px solid var(--ridge); border-radius: 14px;
+  overflow: hidden; transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover { border-color: var(--ridge-hi); transform: translateY(-2px); }
+.card-art { position: relative; aspect-ratio: 4 / 3; max-width: 100%; background: var(--abyss); }
+.card-art canvas { display: block; width: 100%; height: 100%; }
+.tag {
+  position: absolute; top: 12px; left: 12px;
+  font: 500 0.6875rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 8px; border-radius: 6px; background: var(--tag-bg); color: var(--foam);
+}
+.tag-house { background: var(--coral); color: var(--coral-ink); }
+.card-body { display: flex; flex-direction: column; gap: 14px; padding: 16px 18px 18px; flex: 1; }
+.card-title h3 { font-size: 1.3125rem; font-weight: 650; font-stretch: 90%; line-height: 1.15; letter-spacing: -0.01em; }
+.sci { font-style: italic; color: var(--mist); font-size: 0.9375rem; margin-top: 2px; }
+.specs { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 14px; margin: 0; font-size: 0.875rem; }
+.specs dt {
+  font: 500 0.6875rem/1.9 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mist);
+}
+.specs dd { margin: 0; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.par { position: relative; flex: none; width: 60px; height: 6px; border-radius: 3px; background: var(--ridge); }
+.par i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, var(--actinic), var(--foam)); }
+.dots { display: inline-flex; gap: 3px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--ridge-hi); }
+.dots i.on { background: var(--foam); }
+.frag-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.875rem; color: var(--mist); }
+.card-note { font-size: 0.8125rem; color: var(--amber); }
+.card-foot {
+  margin-top: auto; display: flex; align-items: center; gap: 12px;
+  padding-top: 14px; border-top: 1px solid var(--ridge);
+}
+.price-wrap { display: flex; flex-direction: column; line-height: 1.2; }
+.price { font: 700 1.375rem var(--display); font-stretch: 90%; font-variant-numeric: tabular-nums; }
+.stock { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; color: var(--mist); }
+.stock::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gfp); }
+.stock.low::before { background: var(--amber); }
+.btn-add {
+  margin-left: auto; padding: 9px 14px; border-radius: 9px; border: 0; cursor: pointer;
+  background: var(--foam); color: var(--abyss); font: 600 0.875rem var(--body);
+  transition: background 0.2s, color 0.2s;
+}
+.btn-add:hover { background: var(--coral); color: var(--coral-ink); }
+.btn-add.added { background: var(--gfp); color: var(--gfp-ink); }
+.btn-add:disabled { background: var(--ridge); color: var(--mist); cursor: default; }
+.empty { padding: 48px 0; text-align: center; color: var(--mist); display: grid; gap: 14px; justify-items: center; }
+
+/* Care */
+.care-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
+@media (max-width: 860px) { .care-grid { grid-template-columns: minmax(0, 1fr); } }
+.care-grid h3 { font-size: 1.375rem; font-stretch: 90%; font-weight: 650; margin-bottom: 14px; }
+.table-wrap { overflow-x: auto; }
+.params { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.params th {
+  text-align: left; font: 500 0.6875rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--mist); padding: 0 12px 10px 0; border-bottom: 1px solid var(--ridge-hi);
+}
+.params td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--ridge); vertical-align: top; }
+.params td:first-child { font-weight: 600; }
+.params td.num { font-family: var(--mono); font-size: 0.875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.params .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--mist); }
+.care-foot { margin-top: 16px; font-size: 0.9375rem; color: var(--mist); max-width: 36em; }
+.zones { list-style: none; margin: 0; padding: 0; border: 1px solid var(--ridge-hi); border-radius: 14px; overflow: hidden; }
+.zone { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: center; padding: 18px; border-top: 1px solid var(--ridge); }
+.zone:first-child { border-top: 0; }
+.z-top { background: var(--zone-top); }
+.z-mid { background: var(--zone-mid); }
+.z-bot { background: var(--zone-bot); }
+.zone-par { display: flex; flex-direction: column; line-height: 1.25; }
+.zone-par strong { font-family: var(--display); font-size: 1.125rem; font-weight: 650; }
+.zone-par span { font: 0.8125rem var(--mono); color: var(--actinic); }
+.zone p { font-size: 0.9375rem; }
+.zones-actions { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.zones-actions p { flex: 1 1 220px; font-size: 0.9375rem; color: var(--mist); min-width: 0; }
+
+/* Shipping */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+.step { padding-top: 18px; border-top: 2px solid var(--ridge-hi); }
+.step-n { font: 500 0.8125rem var(--mono); color: var(--actinic); letter-spacing: 0.08em; }
+.step h3 { font-size: 1.25rem; font-stretch: 90%; font-weight: 650; margin: 6px 0 8px; }
+.step p { color: var(--mist); font-size: 0.9375rem; }
+.guarantee {
+  margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px 48px; padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--ridge-hi); border-radius: 16px; background: var(--trench);
+}
+@media (max-width: 760px) { .guarantee { grid-template-columns: minmax(0, 1fr); } }
+.guarantee h3 { font-size: 1.5rem; font-stretch: 88%; font-weight: 700; margin-bottom: 10px; }
+.guarantee p { color: var(--mist); }
+.guarantee ul { margin: 0; padding-left: 1.1em; color: var(--mist); font-size: 0.9375rem; display: grid; gap: 8px; }
+.guarantee li strong { color: var(--foam); font-weight: 600; }
+
+/* Farm */
+.farm-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+@media (max-width: 860px) { .farm-grid { grid-template-columns: minmax(0, 1fr); } }
+.farm-copy p { color: var(--mist); max-width: 36em; margin-top: 16px; }
+.farm-copy h2 { font-size: clamp(2rem, 3.6vw, 2.875rem); line-height: 1.04; font-weight: 700; font-stretch: 84%; letter-spacing: -0.02em; max-width: 18ch; }
+.farm-facts { display: flex; flex-wrap: wrap; gap: 20px 40px; margin: 28px 0 0; }
+.farm-facts div { display: flex; flex-direction: column; }
+.farm-facts dt { font: 500 0.6875rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mist); order: 2; }
+.farm-facts dd { margin: 0; font: 700 1.5rem var(--display); font-stretch: 88%; }
+.drops { padding: clamp(20px, 3vw, 28px); border: 1px solid var(--ridge-hi); border-radius: 16px; background: var(--abyss); display: grid; gap: 12px; }
+.drops h3 { font-size: 1.375rem; font-stretch: 90%; font-weight: 650; }
+.drops p { color: var(--mist); font-size: 0.9375rem; }
+.drops label { font-size: 0.875rem; font-weight: 600; }
+.drops .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.drops input { flex: 1 1 200px; min-width: 0; padding: 11px 12px; }
+.form-note { font-size: 0.8125rem; color: var(--amber); }
+.form-note:empty { display: none; }
+
+/* Footer */
+.site-footer { padding-block: 36px; border-top: 1px solid var(--ridge); color: var(--mist); font-size: 0.875rem; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; }
+.footer-inner nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.footer-inner nav a { text-decoration: none; }
+.footer-inner nav a:hover { color: var(--foam); }
+
+/* Cart drawer */
+.scrim { position: fixed; inset: 0; z-index: 30; background: var(--scrim); opacity: 0; transition: opacity 0.3s; }
+.scrim.show { opacity: 1; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 40;
+  width: min(420px, 100%);
+  display: flex; flex-direction: column;
+  background: var(--trench); border-left: 1px solid var(--ridge);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  transform: translateX(100%); visibility: hidden;
+  transition: transform 0.3s ease, visibility 0.3s;
+}
+.drawer.open { transform: none; visibility: visible; }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--ridge); }
+.drawer-head h2 { font-size: 1.375rem; font-stretch: 90%; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--ridge-hi);
+  background: transparent; color: var(--foam); font-size: 1.25rem; line-height: 1; cursor: pointer;
+}
+.drawer-body { flex: 1; overflow-y: auto; padding: 4px 20px; }
+.line { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--ridge); align-items: start; }
+.line-thumb { width: 72px; height: 54px; border-radius: 8px; display: block; }
+.line-name { font-weight: 600; line-height: 1.3; }
+.line-meta { font-size: 0.8125rem; color: var(--mist); }
+.line-total { font-family: var(--mono); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.qty { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.qty .step-btn {
+  width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--ridge-hi);
+  background: transparent; color: var(--foam); font-size: 1rem; line-height: 1; cursor: pointer;
+}
+.qty .step-btn:disabled { opacity: 0.4; cursor: default; }
+.qty output { min-width: 22px; text-align: center; font-family: var(--mono); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.line-remove { margin-left: 6px; background: none; border: 0; padding: 4px; color: var(--mist); text-decoration: underline; cursor: pointer; font: 0.8125rem var(--body); }
+.cart-empty { padding: 48px 0; text-align: center; color: var(--mist); display: grid; gap: 16px; justify-items: center; }
+.drawer-foot { padding: 18px 20px 20px; border-top: 1px solid var(--ridge); display: grid; gap: 14px; }
+.ship-progress p { font-size: 0.875rem; color: var(--mist); margin-bottom: 8px; }
+.bar { height: 6px; border-radius: 3px; background: var(--ridge); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--gfp); transition: width 0.3s; }
+.totals { margin: 0; display: grid; gap: 6px; }
+.totals div { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9375rem; }
+.totals dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.totals .total { font-weight: 700; font-size: 1.0625rem; padding-top: 8px; border-top: 1px solid var(--ridge); }
+.ship-date { font-size: 0.875rem; color: var(--mist); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Reef Republic home">
+      <svg class="crest" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path class="branch" d="M20 31V19M20 25l-6-6v-6M20 22l6-6v-5M14 19l-4-3M26 16l4-2.5M20 19l-1.5-6" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12.5 31h15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span>Reef Republic</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#care">Care guide</a>
+      <a href="#shipping">Shipping</a>
+      <a href="#farm">The farm</a>
+    </nav>
+    <button class="cart-btn" id="cart-open" type="button" aria-label="Cart, 0 items">Cart <span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Aquacultured coral farm</p>
+        <h1>Corals grown under our lights. Shipped to&nbsp;<em>yours.</em></h1>
+        <p class="lede">Every frag is cut from a mother colony in our own system, healed on its plug for at least four weeks, and shipped overnight with a live arrival guarantee.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#shop">Shop this week's frags</a>
+          <a class="btn btn-ghost" href="#care">Read the care guide</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>Overnight</strong> shipping Mon–Wed</li>
+          <li><strong>Free shipping</strong> over $250</li>
+          <li><strong>Live arrival</strong> guaranteed</li>
+        </ul>
+      </div>
+      <figure class="tank">
+        <div class="tank-window">
+          <span class="tank-label" id="tank-label">Display tank · 20,000K</span>
+          <canvas id="tank-canvas" role="img" aria-label="Illustration of corals growing on live rock in a reef aquarium"></canvas>
+        </div>
+        <figcaption class="tank-controls">
+          <div class="light-toggle" role="radiogroup" aria-label="Aquarium lighting">
+            <button type="button" role="radio" aria-checked="true" data-light="actinic">Actinic <span>20,000K</span></button>
+            <button type="button" role="radio" aria-checked="false" data-light="daylight">Full spectrum <span>10,000K</span></button>
+          </div>
+          <p>Corals fluoresce under blue light. Switch to white light to see their daytime color. The whole shop follows this setting.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">In stock now</p>
+          <h2>This week's frags</h2>
+        </div>
+        <p class="section-note">Each frag is mounted on a ceramic plug and has encrusted for at least four weeks before we list it. WYSIWYG means you get the exact frag in the listing photo.</p>
+      </div>
+
+      <div class="filters">
+        <div class="chips" id="type-chips" role="group" aria-label="Coral type"></div>
+        <div class="selects">
+          <label for="care-filter">Care
+            <select id="care-filter">
+              <option value="all">Any level</option>
+              <option value="Easy">Easy</option>
+              <option value="Moderate">Moderate</option>
+              <option value="Expert">Expert</option>
+            </select>
+          </label>
+          <label for="sort">Sort
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="par-asc">Light: low to high</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="filter-meta">
+        <p id="result-count" aria-live="polite"></p>
+        <p>SPS: small polyp stony. LPS: large polyp stony. PAR is light intensity at the coral.</p>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <p>No corals match those filters.</p>
+        <button class="btn btn-ghost" type="button" id="clear-filters">Clear filters</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="care">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Care guide</p>
+          <h2>Match our water and your frags settle in faster</h2>
+        </div>
+        <p class="section-note">These are the targets our corals grow in. Keep your tank close to them, change things slowly, and test at least once a week.</p>
+      </div>
+      <div class="care-grid">
+        <div>
+          <h3>Water parameters</h3>
+          <div class="table-wrap">
+            <table class="params">
+              <thead>
+                <tr><th scope="col">Parameter</th><th scope="col">Our target</th><th scope="col">Safe range</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Temperature</td><td class="num">78°F</td><td class="num">76–80°F</td></tr>
+                <tr><td>Salinity</td><td class="num">1.026 SG</td><td class="num">1.025–1.026</td></tr>
+                <tr><td>Alkalinity<span class="sub">Keep it steady day to day</span></td><td class="num">8.3 dKH</td><td class="num">7.5–9.5 dKH</td></tr>
+                <tr><td>Calcium</td><td class="num">430 ppm</td><td class="num">400–450 ppm</td></tr>
+                <tr><td>Magnesium</td><td class="num">1350 ppm</td><td class="num">1250–1450 ppm</td></tr>
+                <tr><td>Nitrate</td><td class="num">5 ppm</td><td class="num">2–10 ppm</td></tr>
+                <tr><td>Phosphate</td><td class="num">0.05 ppm</td><td class="num">0.03–0.10 ppm</td></tr>
+                <tr><td>pH</td><td class="num">8.2</td><td class="num">7.9–8.4</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="care-foot">Stability matters more than any single number. A tank that holds 7.8 dKH every day grows better corals than one that swings between 8 and 10.</p>
+        </div>
+        <div>
+          <h3>Where to place it</h3>
+          <ol class="zones" aria-label="Tank placement by light level">
+            <li class="zone z-top"><div class="zone-par"><strong>Top</strong><span>PAR 300+</span></div><p>Acropora and other high-light SPS</p></li>
+            <li class="zone z-mid"><div class="zone-par"><strong>Middle</strong><span>PAR 150–300</span></div><p>Montipora, torches, hammers and most LPS</p></li>
+            <li class="zone z-bot"><div class="zone-par"><strong>Bottom</strong><span>PAR 50–150</span></div><p>Zoanthids, mushrooms, chalices and favia</p></li>
+          </ol>
+          <div class="zones-actions">
+            <p>Start every new frag low in the tank and move it up over two to three weeks.</p>
+            <button class="btn btn-ghost" type="button" id="beginner-btn">Show beginner corals</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="shipping">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Shipping</p>
+          <h2>From our tanks to yours in one night</h2>
+        </div>
+        <p class="section-note">Flat $45 overnight shipping, free on orders over $250. We ship Monday to Wednesday so your box never sits in a depot over the weekend.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-n">Step 1</span>
+          <h3>Pulled and dipped</h3>
+          <p>We pull your frag the morning it ships, inspect it, and dip it to remove pests before it goes in the bag.</p>
+        </li>
+        <li class="step">
+          <span class="step-n">Step 2</span>
+          <h3>Bagged and packed</h3>
+          <p>Double-bagged in our tank water, packed in an insulated box with a heat or cold pack for your weather.</p>
+        </li>
+        <li class="step">
+          <span class="step-n">Step 3</span>
+          <h3>Overnight delivery</h3>
+          <p>It ships the same day by overnight carrier. You get tracking by email once the label prints.</p>
+        </li>
+        <li class="step">
+          <span class="step-n">Step 4</span>
+          <h3>Acclimate</h3>
+          <p>Float the bag for 15 minutes, drip acclimate for 30 to 45, then place the frag low with gentle flow.</p>
+        </li>
+      </ol>
+      <div class="guarantee">
+        <div>
+          <h3>Live arrival guarantee</h3>
+          <p>If a coral arrives dead, we replace it or refund it. We hold your order when your local temperature is below 20°F or above 95°F and ship it on the next safe day.</p>
+        </div>
+        <ul>
+          <li><strong>Photograph the coral</strong> in the unopened bag within 2 hours of delivery.</li>
+          <li><strong>Email us the photo</strong> with your order number the same day.</li>
+          <li><strong>Someone must be home</strong> to receive the box. Packages left over a weekend aren't covered.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="farm">
+    <div class="wrap farm-grid">
+      <div class="farm-copy">
+        <p class="eyebrow">The farm</p>
+        <h2>Small batches from our own mother colonies</h2>
+        <p>Reef Republic is a small coral farm. We keep our mother colonies in a dedicated system, cut frags only from healthy growth, and list them once they've encrusted onto the plug. When you buy from us, you get a coral that already knows how to live in a home aquarium.</p>
+        <p>Local pickup is available by appointment.</p>
+        <dl class="farm-facts">
+          <div><dt>Minimum heal time</dt><dd>4 weeks</dd></div>
+          <div><dt>Ship days</dt><dd>Mon–Wed</dd></div>
+          <div><dt>Arrival claim window</dt><dd>2 hours</dd></div>
+        </dl>
+      </div>
+      <form class="drops" id="drop-form" novalidate>
+        <h3>Get drop alerts</h3>
+        <p>New frags go up most weeks, and the WYSIWYG pieces go fast. We'll email you when a drop is live.</p>
+        <label for="drop-email">Email address</label>
+        <div class="row">
+          <input id="drop-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="btn btn-primary" type="submit">Notify me</button>
+        </div>
+        <p class="form-note" id="drop-note" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 Reef Republic. Aquacultured corals, shipped overnight.</p>
+    <nav aria-label="Footer">
+      <a href="#shop">Shop</a>
+      <a href="#care">Care guide</a>
+      <a href="#shipping">Shipping</a>
+      <a href="#farm">The farm</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" inert>
+  <div class="drawer-head">
+    <h2 id="cart-title">Your cart</h2>
+    <button class="icon-btn" id="cart-close" type="button" aria-label="Close cart">×</button>
+  </div>
+  <div class="drawer-body" id="cart-items"></div>
+  <div class="drawer-foot" id="cart-foot" hidden>
+    <div class="ship-progress">
+      <p id="ship-msg"></p>
+      <div class="bar"><i id="ship-bar"></i></div>
+    </div>
+    <dl class="totals">
+      <div><dt>Subtotal</dt><dd id="subtotal">$0</dd></div>
+      <div><dt>Overnight shipping</dt><dd id="shipping-cost">$0</dd></div>
+      <div class="total"><dt>Total</dt><dd id="total">$0</dd></div>
+    </dl>
+    <p class="ship-date" id="ship-date"></p>
+    <button class="btn btn-primary btn-block" id="checkout" type="button">Check out</button>
+    <p class="form-note" id="checkout-note" role="status"></p>
+  </div>
+</aside>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s);
+  const root = document.documentElement;
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
+  };
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Catalog (example stock: replace with your own) ---------- */
+  const PRODUCTS = [
+    { id: 'purple-tort', name: 'Purple Tort Acropora', sci: 'Acropora tortuosa', type: 'sps', care: 'Expert', par: [350, 500], flow: 'High', zone: 'Top of tank', size: '1.25 in frag', price: 120, stock: 2, tag: 'WYSIWYG', art: 'acro', seed: 11, colors: { base: '#5b2fd6', tip: '#45d4ff' } },
+    { id: 'green-slimer', name: 'Green Slimer Acropora', sci: 'Acropora yongei', type: 'sps', care: 'Moderate', par: [250, 400], flow: 'High', zone: 'Top or middle', size: '1.5 in frag', price: 55, stock: 9, art: 'acro', seed: 23, colors: { base: '#27b553', tip: '#d4ff6a' } },
+    { id: 'red-cap', name: 'Red Cap Montipora', sci: 'Montipora capricornis', type: 'sps', care: 'Moderate', par: [150, 300], flow: 'Medium', zone: 'Middle', size: '1 in plate', price: 40, stock: 7, art: 'monti', seed: 5, colors: { base: '#e8432c', rim: '#ff9a5a', polyp: '#ffd166' } },
+    { id: 'gold-torch', name: 'Gold Torch', sci: 'Euphyllia glabrescens', type: 'lps', care: 'Moderate', par: [100, 200], flow: 'Medium', zone: 'Middle', size: '1 head', price: 150, stock: 3, tag: 'WYSIWYG', art: 'euphyllia', seed: 8, colors: { base: '#7a5a20', body: '#e5b83a', tip: '#a8ff4f' } },
+    { id: 'green-hammer', name: 'Neon Green Hammer', sci: 'Euphyllia ancora', type: 'lps', care: 'Moderate', par: [80, 150], flow: 'Medium', zone: 'Middle or bottom', size: '1 head', price: 85, stock: 5, art: 'euphyllia', seed: 14, colors: { base: '#2f5a33', body: '#4fd870', tip: '#c7ff8a', form: 'hammer' } },
+    { id: 'ultra-chalice', name: 'Ultra Chalice', sci: 'Echinophyllia sp.', type: 'lps', care: 'Moderate', par: [50, 150], flow: 'Low to medium', zone: 'Bottom', size: '1 in frag', price: 70, stock: 4, art: 'chalice', seed: 31, colors: { base: '#6a26e0', rim: '#39ff9c', eye: '#ff7a1a', mouth: '#2a0a3a' } },
+    { id: 'neon-favia', name: 'Neon Favia', sci: 'Favia sp.', type: 'lps', care: 'Easy', par: [75, 150], flow: 'Low to medium', zone: 'Bottom or middle', size: '1.5 in frag', price: 50, stock: 6, art: 'favia', seed: 17, colors: { wall: '#3cff7a', center: '#b0208a', mouth: '#3cff7a' } },
+    { id: 'rasta-zoa', name: 'Rasta Zoanthids', sci: 'Zoanthus sp.', type: 'zoa', care: 'Easy', par: [50, 200], flow: 'Medium', zone: 'Anywhere', size: '5 polyps', price: 35, stock: 12, art: 'zoa', seed: 3, colors: { skirt: '#ff8a1f', face: '#1f9e55', mouth: '#ffe14d' } },
+    { id: 'republic-flame', name: 'Republic Flame Zoanthids', sci: 'Zoanthus sp.', type: 'zoa', care: 'Easy', par: [50, 200], flow: 'Medium', zone: 'Anywhere', size: '3 polyps', price: 45, stock: 4, tag: 'House morph', art: 'zoa', seed: 41, colors: { skirt: '#ff2d6f', face: '#ffb21f', mouth: '#58ff7a' } },
+    { id: 'orange-ricordea', name: 'Orange Ricordea', sci: 'Ricordea florida', type: 'soft', care: 'Easy', par: [50, 150], flow: 'Low', zone: 'Bottom', size: '1 polyp', price: 40, stock: 5, art: 'ricordea', seed: 9, colors: { base: '#ff6a1f', bump: '#ffb04a', mouth: '#4dff8f' } },
+    { id: 'toadstool', name: 'Toadstool Leather', sci: 'Sarcophyton sp.', type: 'soft', care: 'Easy', par: [75, 200], flow: 'Medium', zone: 'Anywhere', size: '2 in frag', price: 30, stock: 8, art: 'leather', seed: 12, colors: { stalk: '#e9dcb3', polyp: '#b8ff8a' } },
+    { id: 'gsp', name: 'Green Star Polyps', sci: 'Pachyclavularia violacea', type: 'soft', care: 'Easy', par: [50, 200], flow: 'Medium to high', zone: 'Its own rock', size: '1 in rock', price: 20, stock: 15, art: 'gsp', seed: 21, colors: { mat: '#5a2a8c', star: '#4dff6a' }, note: 'Spreads fast. Give it an island rock.' }
+  ];
+  const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+  const TYPES = [
+    { id: 'all', label: 'All corals' },
+    { id: 'sps', label: 'SPS' },
+    { id: 'lps', label: 'LPS' },
+    { id: 'zoa', label: 'Zoanthids' },
+    { id: 'soft', label: 'Softies & mushrooms' }
+  ];
+  const CARE_LEVEL = { Easy: 1, Moderate: 2, Expert: 3 };
+  const SHIP_FLAT = 45, FREE_SHIP = 250;
+  const fmt = n => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+  /* ---------- Color + drawing helpers ---------- */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const hexToRgb = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  function rgbToHsl([r, g, b]) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0; const l = (max + min) / 2;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h /= 6;
+    }
+    return [h, s, l];
+  }
+  function hslToRgb([h, s, l]) {
+    if (s === 0) { const v = Math.round(l * 255); return [v, v, v]; }
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    const f = t => { if (t < 0) t += 1; if (t > 1) t -= 1; if (t < 1 / 6) return p + (q - p) * 6 * t; if (t < 1 / 2) return q; if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6; return p; };
+    return [f(h + 1 / 3), f(h), f(h - 1 / 3)].map(v => Math.round(v * 255));
+  }
+  const mixRgb = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const rgbStr = ([r, g, b], a = 1) => a === 1 ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${a})`;
+  const ZOOX_BROWN = [139, 112, 80];
+  // Under actinic light corals fluoresce; under white light the same pigment reads muted, with the brown of their algae showing through.
+  function tone(hex, mode) {
+    const rgb = hexToRgb(hex);
+    if (mode === 'actinic') return rgb;
+    const [h, s, l] = rgbToHsl(rgb);
+    return mixRgb(hslToRgb([h, s * 0.55, l * 0.82 + 0.04]), ZOOX_BROWN, 0.22);
+  }
+  function makePaint(ctx, mode, k) {
+    const act = mode === 'actinic';
+    const cache = new Map();
+    const T = hex => { let v = cache.get(hex); if (!v) { v = tone(hex, mode); cache.set(hex, v); } return v; };
+    const P = {
+      act, k,
+      c: (hex, a = 1) => rgbStr(T(hex), a),
+      m: (a, b, t, al = 1) => rgbStr(mixRgb(T(a), T(b), t), al),
+      glow(hex, blur) { if (act) { ctx.shadowColor = rgbStr(T(hex), 0.85); ctx.shadowBlur = blur * P.k; } },
+      noGlow() { ctx.shadowBlur = 0; ctx.shadowColor = 'rgba(0,0,0,0)'; }
+    };
+    return P;
+  }
+  const TAU = Math.PI * 2;
+  function wavy(ctx, cx, cy, rx, ry, waves, amp, phase, rot = 0) {
+    const cr = Math.cos(rot), sr = Math.sin(rot);
+    ctx.beginPath();
+    for (let i = 0; i <= 80; i++) {
+      const th = i / 80 * TAU, k = 1 + amp * Math.sin(waves * th + phase);
+      const ex = Math.cos(th) * rx * k, ey = Math.sin(th) * ry * k;
+      const x = cx + ex * cr - ey * sr, y = cy + ex * sr + ey * cr;
+      if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    }
+    ctx.closePath();
+  }
+  function ellipseGrad(ctx, cx, cy, rx, ry, stops) {
+    ctx.save();
+    ctx.translate(cx, cy); ctx.scale(1, ry / rx);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+    stops.forEach(([o, c]) => g.addColorStop(o, c));
+    ctx.fillStyle = g;
+    ctx.fillRect(-rx * 1.3, -rx * 1.3, rx * 2.6, rx * 2.6);
+    ctx.restore();
+  }
+
+  /* Card scene: 320 x 240 virtual space, frag plug centered at (160, 202) */
+  function drawWater(ctx, P) {
+    let g;
+    if (P.act) {
+      g = ctx.createRadialGradient(160, 130, 10, 160, 130, 240);
+      g.addColorStop(0, '#14329a'); g.addColorStop(0.55, '#0a1a4a'); g.addColorStop(1, '#050b1f');
+    } else {
+      g = ctx.createLinearGradient(0, 0, 0, 240);
+      g.addColorStop(0, '#dcebf2'); g.addColorStop(1, '#94b6c6');
+    }
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 320, 240);
+  }
+  function drawRack(ctx, P) {
+    // eggcrate frag rack under the plug
+    ctx.save();
+    ctx.strokeStyle = P.act ? 'rgba(150,170,255,0.2)' : 'rgba(255,255,255,0.6)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    [206, 214, 224, 237].forEach(y => { ctx.moveTo(0, y); ctx.lineTo(320, y); });
+    for (let i = -9; i <= 9; i++) { ctx.moveTo(160 + i * 22, 206); ctx.lineTo(160 + i * 31, 240); }
+    ctx.stroke();
+    ctx.restore();
+  }
+  function drawPlug(ctx, P) {
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.beginPath(); ctx.ellipse(160, 224, 58, 12, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = P.act ? '#26365c' : '#a39a8b';
+    ctx.beginPath(); ctx.ellipse(160, 214, 50, 13, 0, 0, TAU); ctx.fill();
+    ctx.fillRect(110, 202, 100, 12);
+    ctx.fillStyle = P.act ? '#3b4f7d' : '#c8c0b2';
+    ctx.beginPath(); ctx.ellipse(160, 202, 50, 13, 0, 0, TAU); ctx.fill();
+  }
+
+  const ART = {
+    acro(ctx, P, r, col) {
+      const tips = [], dots = [];
+      ctx.lineCap = 'round';
+      P.glow(col.base, 3);
+      const br = (x, y, a, len, w, d) => {
+        a = Math.max(-Math.PI + 0.35, Math.min(-0.35, a));
+        const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len;
+        const mx = (x + x2) / 2 + (r() - 0.5) * len * 0.25, my = (y + y2) / 2;
+        ctx.strokeStyle = P.m(col.base, col.tip, (3 - d) / 3 * 0.5);
+        ctx.lineWidth = w;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(mx, my, x2, y2); ctx.stroke();
+        const nd = Math.ceil(len / 6);
+        for (let i = 0; i < nd; i++) {
+          const t = r();
+          dots.push([x + (x2 - x) * t + (r() - 0.5) * w * 0.5, y + (y2 - y) * t + (r() - 0.5) * w * 0.5, Math.max(0.7, w * 0.15)]);
+        }
+        if (d === 0) { tips.push([x2, y2, w]); return; }
+        const n = r() < 0.35 ? 3 : 2;
+        for (let i = 0; i < n; i++) {
+          const sp = (i - (n - 1) / 2) * (0.55 + r() * 0.25);
+          br(x2, y2, a + sp + (r() - 0.5) * 0.2, len * (0.66 + r() * 0.14), Math.max(2.6, w * 0.74), d - 1);
+        }
+      };
+      for (let i = 0; i < 3; i++) {
+        const off = i - 1;
+        br(160 + off * 12, 202, -Math.PI / 2 + off * 0.55 + (r() - 0.5) * 0.15, 40 + r() * 10, 11, 3);
+      }
+      P.noGlow();
+      ctx.fillStyle = P.m(col.base, col.tip, 0.75, 0.9);
+      ctx.beginPath();
+      dots.forEach(([x, y, rd]) => { ctx.moveTo(x + rd, y); ctx.arc(x, y, rd, 0, TAU); });
+      ctx.fill();
+      P.glow(col.tip, 9);
+      ctx.fillStyle = P.c(col.tip);
+      ctx.beginPath();
+      tips.forEach(([x, y, w]) => { const rd = w * 0.62; ctx.moveTo(x + rd, y); ctx.arc(x, y, rd, 0, TAU); });
+      ctx.fill();
+      P.noGlow();
+    },
+
+    monti(ctx, P, r, col) {
+      ctx.fillStyle = P.m(col.base, '#000000', 0.55);
+      ctx.beginPath(); ctx.moveTo(148, 204); ctx.lineTo(152, 110); ctx.lineTo(168, 110); ctx.lineTo(174, 204); ctx.closePath(); ctx.fill();
+      const plates = [
+        { cx: 150, cy: 180, rx: 98, ry: 30, rot: -0.06 },
+        { cx: 186, cy: 140, rx: 76, ry: 24, rot: 0.1 },
+        { cx: 136, cy: 104, rx: 60, ry: 19, rot: -0.14 }
+      ];
+      plates.forEach(p => {
+        const ph = r() * TAU, wv = 5 + Math.floor(r() * 3);
+        p.cx += (r() - 0.5) * 10;
+        wavy(ctx, p.cx, p.cy + 6, p.rx, p.ry, wv, 0.06, ph, p.rot);
+        ctx.fillStyle = P.m(col.base, '#000000', 0.5); ctx.fill();
+        ctx.save();
+        wavy(ctx, p.cx, p.cy, p.rx, p.ry, wv, 0.06, ph, p.rot); ctx.clip();
+        ellipseGrad(ctx, p.cx, p.cy, p.rx * 1.05, p.ry * 1.05, [[0, P.m(col.base, col.rim, 0.15)], [0.8, P.c(col.base)], [1, P.m(col.base, col.rim, 0.45)]]);
+        ctx.strokeStyle = P.m(col.base, '#000000', 0.3, 0.5); ctx.lineWidth = 1;
+        for (let s = 0.35; s < 1; s += 0.2) { wavy(ctx, p.cx, p.cy, p.rx * s, p.ry * s, wv, 0.06, ph, p.rot); ctx.stroke(); }
+        P.glow(col.polyp, 4);
+        ctx.fillStyle = P.c(col.polyp, 0.9);
+        ctx.beginPath();
+        const n = Math.round(p.rx * p.ry / 28);
+        for (let i = 0; i < n; i++) {
+          const a = r() * TAU, d = Math.sqrt(r());
+          const x = p.cx + Math.cos(a) * d * p.rx, y = p.cy + Math.sin(a) * d * p.ry;
+          ctx.moveTo(x + 1.1, y); ctx.arc(x, y, 1.1, 0, TAU);
+        }
+        ctx.fill();
+        P.noGlow();
+        ctx.restore();
+        P.glow(col.rim, 8);
+        ctx.strokeStyle = P.c(col.rim); ctx.lineWidth = 2.5;
+        wavy(ctx, p.cx, p.cy, p.rx, p.ry, wv, 0.06, ph, p.rot); ctx.stroke();
+        P.noGlow();
+      });
+    },
+
+    euphyllia(ctx, P, r, col, opt) {
+      const t = (opt && opt.t) || 0;
+      const hammer = col.form === 'hammer';
+      ctx.fillStyle = P.act ? '#4a5677' : '#b8ab95';
+      ctx.beginPath(); ctx.moveTo(140, 206); ctx.lineTo(146, 178); ctx.lineTo(174, 178); ctx.lineTo(180, 206); ctx.closePath(); ctx.fill();
+      const n = hammer ? 11 : 16;
+      const tent = [];
+      for (let i = 0; i < n; i++) {
+        const u = i / (n - 1) - 0.5;
+        tent.push({
+          bx: 160 + u * 30 + (r() - 0.5) * 4,
+          by: 180 + Math.abs(u) * 4,
+          ang: -Math.PI / 2 + u * 2 + (r() - 0.5) * 0.3,
+          len: (hammer ? 62 : 82) * (0.75 + r() * 0.35) * (1 - Math.abs(u) * 0.35),
+          phase: r() * TAU,
+          depth: r()
+        });
+      }
+      tent.sort((a, b) => a.depth - b.depth);
+      ctx.lineCap = 'round';
+      tent.forEach(tt => {
+        const sway = Math.sin(t * 1.1 + tt.phase) * 0.12;
+        const a1 = tt.ang + sway * 0.5, a2 = tt.ang + sway * 1.6;
+        const mx = tt.bx + Math.cos(a1) * tt.len * 0.55, my = tt.by + Math.sin(a1) * tt.len * 0.55;
+        const ex = mx + Math.cos(a2) * tt.len * 0.5, ey = my + Math.sin(a2) * tt.len * 0.5;
+        const shade = (1 - tt.depth) * 0.35;
+        const g = ctx.createLinearGradient(tt.bx, tt.by, ex, ey);
+        g.addColorStop(0, P.m(col.base, '#000000', shade));
+        g.addColorStop(1, P.m(col.body, col.base, shade));
+        ctx.strokeStyle = g; ctx.lineWidth = hammer ? 8 : 7;
+        ctx.beginPath(); ctx.moveTo(tt.bx, tt.by); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.stroke();
+        P.glow(col.tip, 12);
+        if (hammer) {
+          const pa = a2 + Math.PI / 2, hw = 9;
+          ctx.strokeStyle = P.c(col.tip); ctx.lineWidth = 9;
+          ctx.beginPath();
+          ctx.moveTo(ex - Math.cos(pa) * hw, ey - Math.sin(pa) * hw);
+          ctx.quadraticCurveTo(ex + Math.cos(a2) * 4, ey + Math.sin(a2) * 4, ex + Math.cos(pa) * hw, ey + Math.sin(pa) * hw);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = P.c(col.tip);
+          ctx.beginPath(); ctx.arc(ex, ey, 5.2, 0, TAU); ctx.fill();
+        }
+        P.noGlow();
+      });
+    },
+
+    chalice(ctx, P, r, col) {
+      const cx = 160, cy = 164, rx = 112, ry = 40, ph = r() * TAU;
+      wavy(ctx, cx, cy + 8, rx, ry, 7, 0.05, ph);
+      ctx.fillStyle = P.m(col.base, '#000000', 0.6); ctx.fill();
+      ctx.save();
+      wavy(ctx, cx, cy, rx, ry, 7, 0.05, ph); ctx.clip();
+      ellipseGrad(ctx, cx, cy, rx * 1.05, ry * 1.05, [[0, P.m(col.base, '#ffffff', 0.12)], [0.6, P.c(col.base)], [0.86, P.m(col.base, col.rim, 0.5)], [1, P.c(col.rim)]]);
+      ctx.strokeStyle = P.c(col.rim, 0.22); ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 0; i < 64; i++) {
+        const th = i / 64 * TAU;
+        ctx.moveTo(cx + Math.cos(th) * rx * 0.15, cy + Math.sin(th) * ry * 0.15);
+        ctx.lineTo(cx + Math.cos(th) * rx * 1.05, cy + Math.sin(th) * ry * 1.05);
+      }
+      ctx.stroke();
+      ctx.restore();
+      P.glow(col.rim, 10);
+      ctx.strokeStyle = P.c(col.rim); ctx.lineWidth = 3;
+      wavy(ctx, cx, cy, rx, ry, 7, 0.05, ph); ctx.stroke();
+      P.noGlow();
+      const eyes = [[cx, cy, 1.4]];
+      for (let i = 0; i < 200 && eyes.length < 14; i++) {
+        const u = r() * 2 - 1, v = r() * 2 - 1;
+        if (u * u + v * v > 0.7) continue;
+        const x = cx + u * rx, y = cy + v * ry;
+        if (eyes.some(e => Math.hypot(e[0] - x, (e[1] - y) * 2.6) < 30)) continue;
+        eyes.push([x, y, 1]);
+      }
+      eyes.sort((a, b) => a[1] - b[1]);
+      const scale = (y, b) => (0.8 + (y - (cy - ry)) / (2 * ry) * 0.4) * b;
+      P.glow(col.eye, 8);
+      ctx.fillStyle = P.c(col.eye);
+      eyes.forEach(([x, y, b]) => { const s = scale(y, b); ctx.beginPath(); ctx.ellipse(x, y, 8 * s, 5 * s, 0, 0, TAU); ctx.fill(); });
+      P.noGlow();
+      ctx.fillStyle = P.c(col.mouth);
+      ctx.beginPath();
+      eyes.forEach(([x, y, b]) => { const s = scale(y, b); ctx.moveTo(x + 3.2 * s, y); ctx.ellipse(x, y, 3.2 * s, 2 * s, 0, 0, TAU); });
+      ctx.fill();
+    },
+
+    favia(ctx, P, r, col) {
+      const cx = 160, cy = 204, rx = 84, ry = 80;
+      ctx.save();
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, Math.PI, TAU); ctx.closePath(); ctx.clip();
+      const g = ctx.createRadialGradient(cx - 24, cy - 56, 6, cx, cy - 30, 120);
+      g.addColorStop(0, P.m(col.wall, '#ffffff', 0.15)); g.addColorStop(0.6, P.c(col.wall)); g.addColorStop(1, P.m(col.wall, '#000000', 0.5));
+      ctx.fillStyle = g; ctx.fillRect(cx - rx, cy - ry, rx * 2, ry);
+      const step = 16, cells = [];
+      for (let row = 0; row < 8; row++) {
+        for (let i = -7; i <= 7; i++) {
+          const x = cx + i * step + (row % 2 ? step / 2 : 0) + (r() - 0.5) * 4;
+          const y = cy - 8 - row * step * 0.82 + (r() - 0.5) * 3;
+          const dx = (x - cx) / rx, dy = (cy - y) / ry, d = dx * dx + dy * dy;
+          if (d > 0.95) continue;
+          cells.push([x, y, Math.sqrt(1 - d)]);
+        }
+      }
+      cells.forEach(([x, y, f]) => {
+        const rr = step * 0.4 * (0.5 + 0.5 * f);
+        const gg = ctx.createRadialGradient(x, y, 0, x, y, rr);
+        gg.addColorStop(0, P.c(col.center)); gg.addColorStop(1, P.m(col.center, '#000000', 0.35));
+        ctx.fillStyle = gg;
+        ctx.beginPath(); ctx.ellipse(x, y, rr, rr * (0.65 + 0.35 * f), 0, 0, TAU); ctx.fill();
+      });
+      P.glow(col.mouth, 4);
+      ctx.fillStyle = P.c(col.mouth);
+      ctx.beginPath();
+      cells.forEach(([x, y, f]) => { const rr = step * 0.11 * (0.5 + 0.5 * f); ctx.moveTo(x + rr, y); ctx.arc(x, y, rr, 0, TAU); });
+      ctx.fill();
+      P.noGlow();
+      const sh = ctx.createLinearGradient(0, cy - 22, 0, cy);
+      sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.35)');
+      ctx.fillStyle = sh; ctx.fillRect(cx - rx, cy - 22, rx * 2, 22);
+      ctx.restore();
+      P.glow(col.wall, 10);
+      ctx.strokeStyle = P.c(col.wall, 0.8); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, Math.PI, TAU); ctx.stroke();
+      P.noGlow();
+    },
+
+    zoa(ctx, P, r, col) {
+      ctx.fillStyle = P.m(col.skirt, '#000000', 0.62);
+      ctx.beginPath(); ctx.ellipse(160, 198, 92, 20, 0, 0, TAU); ctx.fill();
+      const spots = [[132, 128], [188, 122], [104, 156], [160, 150], [214, 156], [132, 184], [190, 184]];
+      spots.map(([x, y]) => [x + (r() - 0.5) * 8, y + (r() - 0.5) * 6, 22 + r() * 5])
+        .sort((a, b) => a[1] - b[1])
+        .forEach(([x, y, R]) => zoaPolyp(ctx, P, col, x, y, R));
+    },
+
+    ricordea(ctx, P, r, col) {
+      [[204, 156, 40], [128, 172, 52]].forEach(([x, y, R]) => {
+        const sq = 0.6, ph = r() * TAU;
+        ctx.fillStyle = P.m(col.base, '#000000', 0.6);
+        ctx.beginPath(); ctx.ellipse(x, y + R * 0.38, R * 0.62, R * 0.3, 0, 0, TAU); ctx.fill();
+        ctx.save();
+        wavy(ctx, x, y, R, R * sq, 9, 0.04, ph); ctx.clip();
+        ellipseGrad(ctx, x, y, R * 1.05, R * sq * 1.05, [[0, P.c(col.mouth)], [0.22, P.c(col.base)], [1, P.m(col.base, '#000000', 0.3)]]);
+        ctx.restore();
+        P.glow(col.bump, 5);
+        ctx.fillStyle = P.c(col.bump);
+        ctx.beginPath();
+        const n = Math.round(R * 1.6);
+        for (let i = 0; i < n; i++) {
+          const a = r() * TAU, d = 0.22 + Math.sqrt(r()) * 0.7;
+          const bx = x + Math.cos(a) * d * R, by = y + Math.sin(a) * d * R * sq;
+          const rad = (1.2 + (1 - d) * 3.2) * (0.8 + r() * 0.4);
+          ctx.moveTo(bx + rad, by); ctx.ellipse(bx, by, rad, rad * 0.8, 0, 0, TAU);
+        }
+        ctx.fill();
+        ctx.fillStyle = P.m(col.bump, col.base, 0.5);
+        ctx.beginPath();
+        for (let i = 0; i < 34; i++) {
+          const a = i / 34 * TAU, bx = x + Math.cos(a) * R * 0.97, by = y + Math.sin(a) * R * 0.97 * sq;
+          ctx.moveTo(bx + 2, by); ctx.arc(bx, by, 2, 0, TAU);
+        }
+        ctx.fill();
+        P.noGlow();
+        P.glow(col.mouth, 8);
+        ctx.fillStyle = P.c(col.mouth);
+        ctx.beginPath(); ctx.ellipse(x, y, R * 0.14, R * 0.14 * sq, 0, 0, TAU); ctx.fill();
+        P.noGlow();
+      });
+    },
+
+    leather(ctx, P, r, col) {
+      const sg = ctx.createLinearGradient(136, 0, 186, 0);
+      sg.addColorStop(0, P.m(col.stalk, '#000000', 0.4)); sg.addColorStop(0.45, P.c(col.stalk)); sg.addColorStop(1, P.m(col.stalk, '#000000', 0.45));
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.moveTo(132, 206); ctx.bezierCurveTo(146, 180, 140, 150, 142, 126); ctx.lineTo(180, 126); ctx.bezierCurveTo(182, 150, 176, 180, 190, 206); ctx.closePath(); ctx.fill();
+      const ph = r() * TAU;
+      ctx.fillStyle = P.m(col.stalk, '#000000', 0.5);
+      wavy(ctx, 160, 128, 106, 30, 8, 0.05, ph); ctx.fill();
+      const cg = ctx.createLinearGradient(0, 92, 0, 150);
+      cg.addColorStop(0, P.m(col.stalk, col.polyp, 0.3)); cg.addColorStop(1, P.m(col.stalk, '#000000', 0.15));
+      ctx.fillStyle = cg;
+      wavy(ctx, 160, 120, 106, 30, 8, 0.05, ph); ctx.fill();
+      const pts = [];
+      for (let i = 0; i < 340; i++) { const a = r() * TAU, d = Math.sqrt(r()) * 0.96; pts.push([160 + Math.cos(a) * d * 106, 120 + Math.sin(a) * d * 30, 4 + r() * 6, (r() - 0.5) * 2.5]); }
+      pts.sort((a, b) => a[1] - b[1]);
+      P.glow(col.polyp, 5);
+      ctx.strokeStyle = P.c(col.polyp, 0.85); ctx.lineWidth = 1.3; ctx.lineCap = 'round';
+      ctx.beginPath();
+      pts.forEach(([x, y, h, dx]) => { ctx.moveTo(x, y); ctx.lineTo(x + dx, y - h); });
+      ctx.stroke();
+      ctx.fillStyle = P.m(col.polyp, '#ffffff', 0.4);
+      ctx.beginPath();
+      pts.forEach(([x, y, h, dx], i) => { if (i % 3) return; ctx.moveTo(x + dx + 1.2, y - h); ctx.arc(x + dx, y - h, 1.2, 0, TAU); });
+      ctx.fill();
+      P.noGlow();
+    },
+
+    gsp(ctx, P, r, col) {
+      const pts = [[78, 206]];
+      const n = 14;
+      for (let i = 0; i < n; i++) {
+        const th = Math.PI + (i + 0.5) / n * Math.PI, k = 0.86 + r() * 0.26;
+        pts.push([160 + Math.cos(th) * 82 * k, 204 + Math.sin(th) * 64 * k]);
+      }
+      pts.push([242, 206]);
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+        ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+      }
+      ctx.lineTo(242, 206); ctx.closePath();
+      const mat = ctx.createRadialGradient(150, 150, 10, 160, 190, 100);
+      mat.addColorStop(0, P.m(col.mat, '#ffffff', 0.12)); mat.addColorStop(1, P.m(col.mat, '#000000', 0.4));
+      ctx.fillStyle = mat; ctx.fill();
+      const stars = [];
+      for (let i = 0; i < 500 && stars.length < 72; i++) {
+        const x = 86 + r() * 148, y = 140 + r() * 64;
+        const dx = (x - 160) / 80, dy = (y - 204) / 62;
+        if (dx * dx + dy * dy > 0.78 || y > 200) continue;
+        stars.push([x, y, 2.6 + r() * 2.2, r() * TAU]);
+      }
+      P.glow(col.star, 6);
+      ctx.strokeStyle = P.c(col.star); ctx.lineWidth = 1.3; ctx.lineCap = 'round';
+      ctx.beginPath();
+      stars.forEach(([x, y, s, rot]) => {
+        for (let k = 0; k < 8; k++) { const a = rot + k / 8 * TAU; ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * s, y + Math.sin(a) * s * 0.7); }
+      });
+      ctx.stroke();
+      ctx.fillStyle = P.m(col.star, '#ffffff', 0.3);
+      ctx.beginPath();
+      stars.forEach(([x, y]) => { ctx.moveTo(x + 1.1, y); ctx.arc(x, y, 1.1, 0, TAU); });
+      ctx.fill();
+      P.noGlow();
+    }
+  };
+
+  function zoaPolyp(ctx, P, col, x, y, R) {
+    const sq = 0.62, colH = R * 1.1;
+    const g = ctx.createLinearGradient(x - R * 0.6, 0, x + R * 0.6, 0);
+    g.addColorStop(0, P.m(col.skirt, '#000000', 0.72)); g.addColorStop(0.5, P.m(col.skirt, '#000000', 0.45)); g.addColorStop(1, P.m(col.skirt, '#000000', 0.72));
+    ctx.fillStyle = g;
+    ctx.fillRect(x - R * 0.58, y, R * 1.16, colH);
+    ctx.beginPath(); ctx.ellipse(x, y + colH, R * 0.58, R * 0.58 * sq, 0, 0, Math.PI); ctx.fill();
+    P.glow(col.skirt, 6);
+    ctx.fillStyle = P.c(col.skirt);
+    ctx.beginPath();
+    const n = 22;
+    for (let i = 0; i < n; i++) {
+      const th = i / n * TAU, px = x + Math.cos(th) * R, py = y + Math.sin(th) * R * sq;
+      const rot = Math.atan2(Math.sin(th) * sq, Math.cos(th));
+      ctx.moveTo(px + Math.cos(rot) * R * 0.2, py + Math.sin(rot) * R * 0.2);
+      ctx.ellipse(px, py, R * 0.2, R * 0.085, rot, 0, TAU);
+    }
+    ctx.fill();
+    P.noGlow();
+    ctx.fillStyle = P.m(col.skirt, col.face, 0.35);
+    ctx.beginPath(); ctx.ellipse(x, y, R * 0.95, R * 0.95 * sq, 0, 0, TAU); ctx.fill();
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(x, y, R * 0.8, R * 0.8 * sq, 0, 0, TAU); ctx.clip();
+    ellipseGrad(ctx, x, y, R * 0.82, R * 0.82 * sq, [[0, P.m(col.face, '#ffffff', 0.15)], [0.7, P.c(col.face)], [1, P.m(col.face, '#000000', 0.25)]]);
+    ctx.restore();
+    ctx.strokeStyle = P.m(col.face, col.mouth, 0.5, 0.35); ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = 0; i < 12; i++) {
+      const th = i / 12 * TAU;
+      ctx.moveTo(x + Math.cos(th) * R * 0.34, y + Math.sin(th) * R * 0.34 * sq);
+      ctx.lineTo(x + Math.cos(th) * R * 0.76, y + Math.sin(th) * R * 0.76 * sq);
+    }
+    ctx.stroke();
+    P.glow(col.mouth, 8);
+    ctx.fillStyle = P.c(col.mouth);
+    ctx.beginPath(); ctx.ellipse(x, y, R * 0.3, R * 0.3 * sq, 0, 0, TAU); ctx.fill();
+    P.noGlow();
+    ctx.fillStyle = 'rgba(10,5,20,0.6)';
+    ctx.beginPath(); ctx.ellipse(x, y, R * 0.11, R * 0.045, 0, 0, TAU); ctx.fill();
+  }
+
+  let light = store.get('rr-light', 'actinic') === 'daylight' ? 'daylight' : 'actinic';
+  root.dataset.light = light;
+
+  function paintCoral(cv, p, cssW) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(cssW * dpr);
+    cv.height = Math.round(cssW * 0.75 * dpr);
+    const ctx = cv.getContext('2d');
+    const k = cv.width / 320;
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    const P = makePaint(ctx, light, k);
+    drawWater(ctx, P); drawRack(ctx, P); drawPlug(ctx, P);
+    ART[p.art](ctx, P, mulberry32(p.seed), p.colors, { t: 0 });
+  }
+  const thumbCache = new Map();
+  function thumb(p) {
+    const key = p.id + ':' + light;
+    if (!thumbCache.has(key)) {
+      const cv = document.createElement('canvas');
+      paintCoral(cv, p, 72);
+      let url = '';
+      try { url = cv.toDataURL('image/png'); } catch (e) { url = ''; }
+      thumbCache.set(key, url);
+    }
+    return thumbCache.get(key);
+  }
+
+  /* ---------- Hero tank ---------- */
+  const tankCanvas = $('#tank-canvas');
+  const tankCtx = tankCanvas.getContext('2d');
+  const tankStatic = document.createElement('canvas');
+  let heroK = 1, heroRunning = false, heroRAF = 0, heroVisible = true, lastFrame = 0;
+  const t0 = performance.now();
+  const rockTop = x => 440 - (180 * Math.exp(-(((x - 160) / 150) ** 2)) + 230 * Math.exp(-(((x - 470) / 140) ** 2))) + Math.sin(x * 0.05) * 6 + Math.sin(x * 0.13 + 1) * 3;
+  const farTop = x => 440 - (150 * Math.exp(-(((x - 330) / 110) ** 2)) + 110 * Math.exp(-(((x - 610) / 90) ** 2)) + 90 * Math.exp(-(((x - 20) / 90) ** 2))) + Math.sin(x * 0.08) * 4;
+  const SAND_Y = 418;
+  const HERO_STATIC = [
+    { id: 'toadstool', x: 92, s: 0.6 },
+    { id: 'red-cap', x: 205, s: 0.62 },
+    { id: 'purple-tort', x: 472, s: 1 },
+    { id: 'gsp', x: 592, s: 0.5 }
+  ];
+  const HERO_SAND = [
+    { id: 'rasta-zoa', x: 70, s: 0.5 },
+    { id: 'orange-ricordea', x: 210, s: 0.5 },
+    { id: 'republic-flame', x: 312, s: 0.45 },
+    { id: 'neon-favia', x: 512, s: 0.42 },
+    { id: 'ultra-chalice', x: 606, s: 0.48 }
+  ];
+  const HERO_ANIMATED = [
+    { id: 'gold-torch', x: 322, s: 0.8 },
+    { id: 'green-hammer', x: 398, s: 0.55 }
+  ];
+  const snowRng = mulberry32(99);
+  const SNOW = Array.from({ length: 38 }, () => ({ x: snowRng() * 640, y: snowRng() * 440, v: 3 + snowRng() * 7, sz: 0.6 + snowRng() * 1.3, ph: snowRng() * TAU }));
+
+  function placeCoral(ctx, P, item, y, t) {
+    const p = byId[item.id];
+    if (!p) return;
+    const k0 = P.k;
+    ctx.save();
+    ctx.translate(item.x, y); ctx.scale(item.s, item.s); ctx.translate(-160, -202);
+    P.k = k0 * item.s;
+    ART[p.art](ctx, P, mulberry32(p.seed), p.colors, { t });
+    ctx.restore();
+    P.k = k0;
+  }
+  function profilePath(ctx, fn) {
+    ctx.beginPath(); ctx.moveTo(0, 440);
+    for (let x = 0; x <= 640; x += 8) ctx.lineTo(x, fn(x));
+    ctx.lineTo(640, 440); ctx.closePath();
+  }
+  function drawHeroStatic() {
+    const c = tankStatic.getContext('2d');
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, tankStatic.width, tankStatic.height);
+    c.setTransform(heroK, 0, 0, heroK, 0, 0);
+    const P = makePaint(c, light, heroK);
+    const r = mulberry32(777);
+    const wg = c.createLinearGradient(0, 0, 0, 440);
+    if (P.act) { wg.addColorStop(0, '#0e3192'); wg.addColorStop(0.5, '#081c52'); wg.addColorStop(1, '#040a20'); }
+    else { wg.addColorStop(0, '#d3e9f4'); wg.addColorStop(0.6, '#a9cadb'); wg.addColorStop(1, '#7fa2b6'); }
+    c.fillStyle = wg; c.fillRect(0, 0, 640, 440);
+    const sg = c.createRadialGradient(330, -40, 10, 330, -40, 380);
+    sg.addColorStop(0, P.act ? 'rgba(110,130,255,0.45)' : 'rgba(255,255,255,0.6)');
+    sg.addColorStop(1, P.act ? 'rgba(110,130,255,0)' : 'rgba(255,255,255,0)');
+    c.fillStyle = sg; c.fillRect(0, 0, 640, 440);
+
+    c.fillStyle = P.act ? '#0b1d50' : '#94afbd';
+    profilePath(c, farTop); c.fill();
+
+    profilePath(c, rockTop);
+    c.save(); c.clip();
+    const rg = c.createLinearGradient(0, 200, 0, 440);
+    if (P.act) { rg.addColorStop(0, '#1d2c5c'); rg.addColorStop(1, '#0a1430'); }
+    else { rg.addColorStop(0, '#8a8276'); rg.addColorStop(1, '#5a544b'); }
+    c.fillStyle = rg; c.fillRect(0, 180, 640, 260);
+    c.fillStyle = P.act ? 'rgba(3,6,18,0.55)' : 'rgba(40,34,28,0.45)';
+    c.beginPath();
+    for (let i = 0; i < 70; i++) { const x = r() * 640, y = rockTop(x) + 10 + r() * 140, rx = 3 + r() * 9; c.moveTo(x + rx, y); c.ellipse(x, y, rx, rx * 0.6, 0, 0, TAU); }
+    c.fill();
+    // coralline algae on the rock
+    c.fillStyle = P.act ? 'rgba(160,80,255,0.38)' : 'rgba(190,120,170,0.55)';
+    c.beginPath();
+    for (let i = 0; i < 90; i++) {
+      const x = r() * 640, y = rockTop(x) + 2 + r() * 70, rx = 4 + r() * 12, rot = r() * 3;
+      c.moveTo(x + Math.cos(rot) * rx, y + Math.sin(rot) * rx);
+      c.ellipse(x, y, rx, rx * 0.5, rot, 0, TAU);
+    }
+    c.fill();
+    c.restore();
+    c.strokeStyle = P.act ? 'rgba(140,160,255,0.25)' : 'rgba(255,255,255,0.35)';
+    c.lineWidth = 2;
+    c.beginPath();
+    for (let x = 0; x <= 640; x += 8) { const y = rockTop(x); if (x) c.lineTo(x, y); else c.moveTo(x, y); }
+    c.stroke();
+
+    HERO_STATIC.forEach(item => placeCoral(c, P, item, rockTop(item.x) + 6 * item.s, 0));
+
+    c.beginPath(); c.moveTo(0, 440);
+    for (let x = 0; x <= 640; x += 10) c.lineTo(x, 406 + Math.sin(x * 0.03) * 4 + Math.sin(x * 0.11) * 1.5);
+    c.lineTo(640, 440); c.closePath();
+    const sd = c.createLinearGradient(0, 400, 0, 440);
+    if (P.act) { sd.addColorStop(0, '#2a3d85'); sd.addColorStop(1, '#121c45'); }
+    else { sd.addColorStop(0, '#efe5cf'); sd.addColorStop(1, '#cdbf9f'); }
+    c.fillStyle = sd; c.fill();
+    c.fillStyle = P.act ? 'rgba(170,190,255,0.25)' : 'rgba(120,100,70,0.3)';
+    c.beginPath();
+    for (let i = 0; i < 160; i++) { const x = r() * 640, y = 410 + r() * 30; c.moveTo(x + 0.9, y); c.arc(x, y, 0.9, 0, TAU); }
+    c.fill();
+
+    HERO_SAND.forEach(item => placeCoral(c, P, item, SAND_Y, 0));
+  }
+  function drawRays(c, P, t) {
+    for (let i = 0; i < 4; i++) {
+      const x = 70 + i * 160 + Math.sin(t * 0.25 + i * 1.7) * 30;
+      const a = 0.06 + 0.04 * Math.sin(t * 0.5 + i * 2.1);
+      const rgb = P.act ? '130,150,255' : '255,255,255';
+      const g = c.createLinearGradient(0, 0, 0, 440);
+      g.addColorStop(0, `rgba(${rgb},${P.act ? a : a * 1.8})`);
+      g.addColorStop(1, `rgba(${rgb},0)`);
+      c.fillStyle = g;
+      c.beginPath(); c.moveTo(x - 18, 0); c.lineTo(x + 24, 0); c.lineTo(x + 92, 440); c.lineTo(x + 8, 440); c.closePath(); c.fill();
+    }
+  }
+  function drawSnow(c, P, t) {
+    c.fillStyle = P.act ? 'rgba(180,200,255,0.5)' : 'rgba(255,255,255,0.7)';
+    c.beginPath();
+    SNOW.forEach(s => {
+      const x = s.x + Math.sin(t * 0.3 + s.ph) * 8;
+      const y = ((s.y - t * s.v) % 440 + 440) % 440;
+      c.moveTo(x + s.sz, y); c.arc(x, y, s.sz, 0, TAU);
+    });
+    c.fill();
+  }
+  function heroFrame(now) {
+    heroRAF = 0;
+    if (heroRunning && now - lastFrame < 32) { heroRAF = requestAnimationFrame(heroFrame); return; }
+    lastFrame = now;
+    const t = reduceMotion.matches ? 0 : (now - t0) / 1000;
+    if (!tankStatic.width) return;
+    tankCtx.setTransform(1, 0, 0, 1, 0, 0);
+    tankCtx.drawImage(tankStatic, 0, 0);
+    tankCtx.setTransform(heroK, 0, 0, heroK, 0, 0);
+    const P = makePaint(tankCtx, light, heroK);
+    drawRays(tankCtx, P, t);
+    HERO_ANIMATED.forEach(item => placeCoral(tankCtx, P, item, rockTop(item.x) + 6 * item.s, t));
+    drawSnow(tankCtx, P, t);
+    if (heroRunning) heroRAF = requestAnimationFrame(heroFrame);
+  }
+  function updateHeroLoop() {
+    const should = heroVisible && !document.hidden && !reduceMotion.matches;
+    if (should && !heroRunning) { heroRunning = true; heroRAF = requestAnimationFrame(heroFrame); }
+    else if (!should && heroRunning) { heroRunning = false; cancelAnimationFrame(heroRAF); heroRAF = 0; }
+  }
+  function heroResize() {
+    const w = tankCanvas.clientWidth;
+    if (!w) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pw = Math.round(w * dpr), ph = Math.round(w * dpr * 440 / 640);
+    if (pw === tankCanvas.width && ph === tankCanvas.height && tankStatic.width) return;
+    tankCanvas.width = tankStatic.width = pw;
+    tankCanvas.height = tankStatic.height = ph;
+    heroK = pw / 640;
+    drawHeroStatic();
+    heroFrame(performance.now());
+  }
+
+  /* ---------- Light toggle ---------- */
+  const toggleBtns = [...document.querySelectorAll('.light-toggle button')];
+  function syncToggle() {
+    toggleBtns.forEach(b => {
+      const on = b.dataset.light === light;
+      b.setAttribute('aria-checked', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    $('#tank-label').textContent = light === 'actinic' ? 'Display tank · 20,000K' : 'Display tank · 10,000K';
+  }
+  function setLight(mode) {
+    if (mode === light) return;
+    light = mode;
+    root.dataset.light = mode;
+    store.set('rr-light', mode);
+    syncToggle();
+    if (tankStatic.width) { drawHeroStatic(); heroFrame(performance.now()); }
+    renderVisibleCards();
+    if (drawer.classList.contains('open')) renderCart();
+  }
+  toggleBtns.forEach(b => {
+    b.addEventListener('click', () => setLight(b.dataset.light));
+    b.addEventListener('keydown', e => {
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+        e.preventDefault();
+        const next = light === 'actinic' ? 'daylight' : 'actinic';
+        setLight(next);
+        toggleBtns.find(x => x.dataset.light === next).focus();
+      }
+    });
+  });
+
+  /* ---------- Shop ---------- */
+  const grid = $('#grid');
+  const cardEls = new Map();
+  const state = { type: 'all', care: 'all', sort: 'featured' };
+  const SORTS = {
+    featured: (a, b) => PRODUCTS.indexOf(a) - PRODUCTS.indexOf(b),
+    'price-asc': (a, b) => a.price - b.price,
+    'price-desc': (a, b) => b.price - a.price,
+    'par-asc': (a, b) => a.par[0] - b.par[0] || a.par[1] - b.par[1]
+  };
+  function cardHTML(p) {
+    const left = p.par[0] / 600 * 100;
+    const width = (Math.min(p.par[1], 600) - p.par[0]) / 600 * 100;
+    const lvl = CARE_LEVEL[p.care];
+    const tag = p.tag ? `<span class="tag${p.tag === 'House morph' ? ' tag-house' : ''}">${p.tag}</span>` : '';
+    return `
+      <div class="card-art"><canvas aria-hidden="true"></canvas>${tag}</div>
+      <div class="card-body">
+        <div class="card-title"><h3>${p.name}</h3><p class="sci">${p.sci}</p></div>
+        <dl class="specs">
+          <dt>Light</dt><dd><span class="par" aria-hidden="true"><i style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%"></i></span><span class="mono">PAR ${p.par[0]}–${p.par[1]}</span></dd>
+          <dt>Flow</dt><dd>${p.flow}</dd>
+          <dt>Care</dt><dd><span class="dots" aria-hidden="true">${[1, 2, 3].map(i => `<i${i <= lvl ? ' class="on"' : ''}></i>`).join('')}</span>${p.care}</dd>
+        </dl>
+        <p class="frag-meta"><span>${p.size}</span><span>Place: ${p.zone}</span></p>
+        ${p.note ? `<p class="card-note">${p.note}</p>` : ''}
+        <div class="card-foot">
+          <div class="price-wrap"><span class="price">${fmt(p.price)}</span><span class="stock${p.stock <= 3 ? ' low' : ''}">${p.stock <= 3 ? `Only ${p.stock} left` : 'In stock'}</span></div>
+          <button class="btn-add" type="button" data-id="${p.id}">Add to cart</button>
+        </div>
+      </div>`;
+  }
+  PRODUCTS.forEach(p => {
+    const el = document.createElement('article');
+    el.className = 'card';
+    el.dataset.id = p.id;
+    el.innerHTML = cardHTML(p);
+    cardEls.set(p.id, el);
+    grid.appendChild(el);
+  });
+
+  const chipsEl = $('#type-chips');
+  chipsEl.innerHTML = TYPES.map(t => `<button class="chip" type="button" data-type="${t.id}" aria-pressed="${t.id === 'all'}">${t.label} <span class="n"></span></button>`).join('');
+  chipsEl.addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    state.type = b.dataset.type;
+    applyFilters();
+  });
+  const careSel = $('#care-filter'), sortSel = $('#sort');
+  careSel.addEventListener('change', () => { state.care = careSel.value; applyFilters(); });
+  sortSel.addEventListener('change', () => { state.sort = sortSel.value; applyFilters(); });
+  $('#clear-filters').addEventListener('click', () => { state.type = 'all'; state.care = 'all'; applyFilters(); });
+  $('#beginner-btn').addEventListener('click', () => {
+    state.type = 'all'; state.care = 'Easy';
+    applyFilters();
+    $('#shop').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  });
+
+  function applyFilters() {
+    careSel.value = state.care;
+    sortSel.value = state.sort;
+    const careOk = p => state.care === 'all' || p.care === state.care;
+    const list = PRODUCTS.filter(p => careOk(p) && (state.type === 'all' || p.type === state.type)).sort(SORTS[state.sort]);
+    cardEls.forEach(el => { el.hidden = true; });
+    list.forEach(p => { const el = cardEls.get(p.id); el.hidden = false; grid.appendChild(el); });
+    chipsEl.querySelectorAll('.chip').forEach(b => {
+      const t = b.dataset.type;
+      b.setAttribute('aria-pressed', String(t === state.type));
+      b.querySelector('.n').textContent = PRODUCTS.filter(p => careOk(p) && (t === 'all' || p.type === t)).length;
+    });
+    $('#result-count').textContent = list.length === PRODUCTS.length
+      ? `Showing all ${list.length} corals`
+      : `Showing ${list.length} of ${PRODUCTS.length} corals`;
+    $('#empty').hidden = list.length > 0;
+    renderVisibleCards();
+  }
+  function renderVisibleCards() {
+    cardEls.forEach((el, id) => {
+      if (el.hidden) return;
+      const cv = el.querySelector('canvas');
+      const w = Math.round(cv.clientWidth);
+      if (!w) return;
+      const key = light + ':' + w;
+      if (cv.dataset.key === key) return;
+      paintCoral(cv, byId[id], w);
+      cv.dataset.key = key;
+    });
+  }
+
+  /* ---------- Cart ---------- */
+  const drawer = $('#cart'), scrim = $('#scrim');
+  const cartBtn = $('#cart-open'), cartCount = $('#cart-count');
+  const cartItems = $('#cart-items'), cartFoot = $('#cart-foot');
+  const checkoutNote = $('#checkout-note');
+  let lastFocus = null;
+  let cart = {};
+  const saved = store.get('rr-cart', {});
+  if (saved && typeof saved === 'object') {
+    Object.entries(saved).forEach(([id, q]) => {
+      const p = byId[id];
+      const n = Math.floor(Number(q));
+      if (p && n > 0) cart[id] = Math.min(n, p.stock);
+    });
+  }
+
+  function shipDateText() {
+    const isShipDay = d => { const g = d.getDay(); return g >= 1 && g <= 3; };
+    const now = new Date();
+    const d = new Date(now);
+    if (!(isShipDay(d) && d.getHours() < 12)) {
+      do { d.setDate(d.getDate() + 1); } while (!isShipDay(d));
+    }
+    const a = new Date(d); a.setDate(a.getDate() + 1);
+    const f = x => x.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+    return `Ships ${f(d)}, arrives ${f(a)}. Orders placed by noon Monday to Wednesday ship the same day.`;
+  }
+  function updateAddButtons() {
+    grid.querySelectorAll('.btn-add').forEach(b => {
+      if (b.classList.contains('added')) return;
+      const p = byId[b.dataset.id];
+      const full = (cart[p.id] || 0) >= p.stock;
+      b.disabled = full;
+      b.textContent = full ? 'All in your cart' : 'Add to cart';
+    });
+  }
+  function renderCart() {
+    const lines = PRODUCTS.filter(p => cart[p.id] > 0);
+    const count = lines.reduce((s, p) => s + cart[p.id], 0);
+    const subtotal = lines.reduce((s, p) => s + cart[p.id] * p.price, 0);
+    const shipping = subtotal === 0 || subtotal >= FREE_SHIP ? 0 : SHIP_FLAT;
+    cartCount.textContent = count;
+    cartBtn.setAttribute('aria-label', `Cart, ${count} ${count === 1 ? 'item' : 'items'}`);
+    if (!lines.length) {
+      cartItems.innerHTML = `<div class="cart-empty"><p>Your cart is empty.</p><a class="btn btn-ghost" href="#shop" data-close>Browse this week's frags</a></div>`;
+      cartFoot.hidden = true;
+    } else {
+      cartItems.innerHTML = lines.map(p => {
+        const q = cart[p.id];
+        const src = thumb(p);
+        return `<div class="line" data-id="${p.id}">
+          ${src ? `<img class="line-thumb" alt="" src="${src}">` : '<span class="line-thumb"></span>'}
+          <div>
+            <p class="line-name">${p.name}</p>
+            <p class="line-meta">${p.size} · ${fmt(p.price)} each</p>
+            <div class="qty">
+              <button class="step-btn" type="button" data-act="dec" aria-label="Remove one ${p.name}">−</button>
+              <output aria-live="polite">${q}</output>
+              <button class="step-btn" type="button" data-act="inc" aria-label="Add one ${p.name}"${q >= p.stock ? ' disabled' : ''}>+</button>
+              <button class="line-remove" type="button" data-act="remove">Remove</button>
+            </div>
+          </div>
+          <p class="line-total">${fmt(p.price * q)}</p>
+        </div>`;
+      }).join('');
+      cartFoot.hidden = false;
+      $('#subtotal').textContent = fmt(subtotal);
+      $('#shipping-cost').textContent = shipping ? fmt(shipping) : 'Free';
+      $('#total').textContent = fmt(subtotal + shipping);
+      const left = FREE_SHIP - subtotal;
+      $('#ship-msg').textContent = left > 0 ? `Add ${fmt(left)} more for free overnight shipping.` : 'Your order ships free.';
+      $('#ship-bar').style.width = Math.min(100, subtotal / FREE_SHIP * 100) + '%';
+      $('#ship-date').textContent = shipDateText();
+    }
+    updateAddButtons();
+    store.set('rr-cart', cart);
+  }
+  function bumpCount() {
+    cartCount.classList.remove('bump');
+    void cartCount.offsetWidth;
+    cartCount.classList.add('bump');
+  }
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('.btn-add');
+    if (!b || b.disabled) return;
+    const p = byId[b.dataset.id];
+    const q = cart[p.id] || 0;
+    if (q >= p.stock) return;
+    cart[p.id] = q + 1;
+    checkoutNote.textContent = '';
+    b.classList.add('added');
+    b.textContent = 'Added';
+    renderCart();
+    bumpCount();
+    setTimeout(() => { b.classList.remove('added'); updateAddButtons(); }, 1200);
+  });
+  cartItems.addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) { closeCart(false); return; }
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const id = btn.closest('.line').dataset.id;
+    const p = byId[id];
+    const act = btn.dataset.act;
+    if (act === 'inc') cart[id] = Math.min(p.stock, (cart[id] || 0) + 1);
+    if (act === 'dec') cart[id] = (cart[id] || 0) - 1;
+    if (act === 'remove' || cart[id] <= 0) delete cart[id];
+    checkoutNote.textContent = '';
+    renderCart();
+    const again = cartItems.querySelector(`.line[data-id="${id}"] [data-act="${act}"]`);
+    if (again && !again.disabled) again.focus(); else $('#cart-close').focus();
+  });
+  function openCart() {
+    lastFocus = document.activeElement;
+    renderCart();
+    scrim.hidden = false;
+    requestAnimationFrame(() => scrim.classList.add('show'));
+    drawer.classList.add('open');
+    drawer.removeAttribute('inert');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+    $('#cart-close').focus();
+  }
+  function closeCart(restoreFocus = true) {
+    drawer.classList.remove('open');
+    drawer.setAttribute('inert', '');
+    drawer.setAttribute('aria-hidden', 'true');
+    scrim.classList.remove('show');
+    scrim.hidden = true;
+    document.body.classList.remove('no-scroll');
+    if (restoreFocus && lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  cartBtn.addEventListener('click', openCart);
+  $('#cart-close').addEventListener('click', () => closeCart());
+  scrim.addEventListener('click', () => closeCart());
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) closeCart(); });
+  $('#checkout').addEventListener('click', () => {
+    checkoutNote.textContent = "Checkout isn't connected to a payment provider yet, so no order was placed.";
+  });
+
+  /* ---------- Drop alerts ---------- */
+  $('#drop-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const input = $('#drop-email'), note = $('#drop-note');
+    if (!input.value.trim() || !input.checkValidity()) {
+      note.textContent = 'Enter an email address like name@example.com.';
+      input.focus();
+      return;
+    }
+    note.textContent = "Signups aren't connected to an email service yet, so this address wasn't saved.";
+  });
+
+  /* ---------- Boot ---------- */
+  syncToggle();
+  applyFilters();
+  renderCart();
+  let resizeQueued = false;
+  const onResize = () => {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    requestAnimationFrame(() => { resizeQueued = false; heroResize(); renderVisibleCards(); });
+  };
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(onResize);
+    ro.observe(tankCanvas);
+    ro.observe(grid);
+  } else {
+    window.addEventListener('resize', onResize);
+  }
+  heroResize();
+  renderVisibleCards();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => { heroVisible = entries[0].isIntersecting; updateHeroLoop(); }).observe(tankCanvas);
+  }
+  document.addEventListener('visibilitychange', updateHeroLoop);
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', () => { updateHeroLoop(); heroFrame(performance.now()); });
+  updateHeroLoop();
+})();
+</script>
+</body>
+</html>
